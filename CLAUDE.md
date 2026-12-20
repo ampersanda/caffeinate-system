@@ -31,6 +31,8 @@ descriptions to one short line, with no period where the line stands alone.
   opens that one and quits. The window's picture is drawn by
   `tools/dmg_background.swift`.
 
+- `lastVersion` in the defaults marks the first launch, which turns on Start at
+  Login, and a newer version than the last one shows the "updated" dialog.
 - `MenuBar/Updater.swift` only installs a download signed with our Developer ID
   and newer than the running app. A change of bundle id or team needs a manual
   download for everyone on an older version.

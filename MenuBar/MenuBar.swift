@@ -11,6 +11,7 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
     private let loginItem = NSMenuItem(title: "Start at Login", action: #selector(toggleLogin), keyEquivalent: "")
     private let updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
     private var startedAt = Date.now
+    private static let lastVersion = "lastVersion"
     private static let startOff = "--off"
     private var showAbout: () -> Void = {}
     private var caffeinate: Process? {
@@ -38,6 +39,28 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         refresh()
         // on at launch, unless an update that found the switch off reopened the app
         if !CommandLine.arguments.contains(Self.startOff) { toggle() }
+        noteVersion()
+    }
+
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+    }
+
+    /// Start at Login is turned on at the first launch only, so turning it off
+    /// lasts. A later launch with a newer version says so.
+    private func noteVersion() {
+        let last = UserDefaults.standard.string(forKey: Self.lastVersion)
+        UserDefaults.standard.set(version, forKey: Self.lastVersion)
+        guard let last else {
+            do { try SMAppService.mainApp.register() } catch { NSLog("start at login: %@", "\(error)") }
+            return
+        }
+        guard version.compare(last, options: .numeric) == .orderedDescending else { return }
+        let alert = NSAlert()
+        alert.messageText = "caffeinate-system is updated"
+        alert.informativeText = "You now have version \(version)"
+        // after launch has finished, which the old copy waits for before quitting
+        Task { show(alert) }
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -110,7 +133,7 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
 
     @objc private func checkForUpdates() {
         Task {
-            let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+            let current = version
             let alert = NSAlert()
             do {
                 let latest = try await Release.latest()
