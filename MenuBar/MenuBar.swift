@@ -27,6 +27,7 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         menu.addItem(toggleItem)
         menu.addItem(durationItem)
         menu.addItem(updateItem)
+        menu.addItem(withTitle: "Leave a Tip", action: #selector(tip), keyEquivalent: "")
         menu.addItem(withTitle: "About", action: #selector(about), keyEquivalent: "")
         menu.addItem(withTitle: "Quit", action: #selector(quit), keyEquivalent: "q")
         for item in menu.items { item.target = self }
@@ -139,6 +140,10 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
     @discardableResult private func show(_ alert: NSAlert) -> NSApplication.ModalResponse {
         NSApp.activate(ignoringOtherApps: true)
         return alert.runModal()
+    }
+
+    @objc private func tip() {
+        NSWorkspace.shared.open(URL(string: "https://caffeinate.ampersanda.dev/#tip")!)
     }
 
     @objc private func about() {

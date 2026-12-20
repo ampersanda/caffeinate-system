@@ -21,6 +21,7 @@ The icon is a moon when off and a cup when on. Its menu has:
 - **Check for Updates…**: asks GitHub for the latest release, then downloads
   and installs the update if you choose Update. The app goes online for
   nothing else.
+- **Leave a Tip**: opens the tip section of the site
 - **About**
 - **Quit**: also turns the switch off.
 
