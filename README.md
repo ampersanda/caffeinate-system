@@ -11,13 +11,15 @@ Site: [caffeinate.ampersanda.dev](https://caffeinate.ampersanda.dev)
 [Download caffeinate-system.dmg](https://github.com/ampersanda/caffeinate-system/releases/latest/download/caffeinate-system.dmg),
 open the disk image and double-click the icon. The app copies itself to
 Applications and opens. Notarized by Apple, for
-Apple silicon and Intel Macs on macOS 14 or newer. Look for the moon in the menu bar.
+Apple silicon and Intel Macs on macOS 14 or newer. Look for the cup in the menu bar.
 
 ## Use
 
 The icon is a moon when off and a cup when on. Its menu has:
 
-- **Caffeinate**: on or off. While on, the line below shows for how long.
+- **Caffeinate**: on or off, and on when the app opens. While on, the line
+  below shows for how long.
+- **Start at Login**: off until you choose it
 - **Check for Updates…**: asks GitHub for the latest release, then downloads
   and installs the update if you choose Update. The app goes online for
   nothing else.

@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 /// Status item and the `caffeinate` process. UIKit offers neither on the Mac.
 final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
@@ -7,9 +8,10 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
     private let toggleItem = NSMenuItem(title: "Caffeinate", action: #selector(toggle), keyEquivalent: "")
     /// "Caffeinated for 5 min", under the toggle while on.
     private let durationItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
+    private let loginItem = NSMenuItem(title: "Start at Login", action: #selector(toggleLogin), keyEquivalent: "")
     private let updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
     private var startedAt = Date.now
-    private static let startOn = "--caffeinate"
+    private static let startOff = "--off"
     private var showAbout: () -> Void = {}
     private var caffeinate: Process? {
         didSet { refresh() }
@@ -26,6 +28,7 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         menu.delegate = self
         menu.addItem(toggleItem)
         menu.addItem(durationItem)
+        menu.addItem(loginItem)
         menu.addItem(updateItem)
         menu.addItem(withTitle: "Leave a Tip", action: #selector(tip), keyEquivalent: "")
         menu.addItem(withTitle: "About", action: #selector(about), keyEquivalent: "")
@@ -33,11 +36,13 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         for item in menu.items { item.target = self }
         statusItem.menu = menu
         refresh()
-        // reopened by an update that found the switch on
-        if CommandLine.arguments.contains(Self.startOn) { toggle() }
+        // on at launch, unless an update that found the switch off reopened the app
+        if !CommandLine.arguments.contains(Self.startOff) { toggle() }
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
+        // read each time: System Settings can change this too
+        loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
         let elapsed = max(0, Date.now.timeIntervalSince(startedAt))
         let formatter = DateComponentsFormatter()
         formatter.unitsStyle = .short
@@ -89,6 +94,20 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         }
     }
 
+    @objc private func toggleLogin() {
+        let service = SMAppService.mainApp
+        do {
+            switch service.status {
+            case .enabled: try service.unregister()
+            // turned off in System Settings, and only that can turn it on again
+            case .requiresApproval: SMAppService.openSystemSettingsLoginItems()
+            default: try service.register()
+            }
+        } catch {
+            show(NSAlert(error: error))
+        }
+    }
+
     @objc private func checkForUpdates() {
         Task {
             let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
@@ -124,7 +143,7 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
             try await Updater.update(app, from: current)
             let config = NSWorkspace.OpenConfiguration()
             config.createsNewApplicationInstance = true  // not this one, brought forward
-            config.arguments = caffeinate == nil ? [] : [Self.startOn]
+            config.arguments = caffeinate == nil ? [Self.startOff] : []
             _ = try await NSWorkspace.shared.openApplication(at: app, configuration: config)
             quit()
         } catch {
