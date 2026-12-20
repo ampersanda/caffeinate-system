@@ -39,7 +39,7 @@ gh release create v1.2.3 build/direct/caffeinate-system.dmg
 
 ## Website
 
-`web/` is caffeinate-system.ampersanda.dev on Fly.io (app
+`web/` is caffeinate.ampersanda.dev on Fly.io (app
 `caffeinate-system-web`), a static nginx image serving `web/site/`. Deploy with
 `cd web && fly deploy --ha=false`. DNS is DNS-only A and AAAA records in
 Cloudflare pointing at Fly.

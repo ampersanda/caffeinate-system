@@ -5,7 +5,7 @@
 A menu bar switch for macOS that runs `caffeinate -dis` while it is on, so
 your Mac stays awake. Free and open source.
 
-Site: [caffeinate-system.ampersanda.dev](https://caffeinate-system.ampersanda.dev)
+Site: [caffeinate.ampersanda.dev](https://caffeinate.ampersanda.dev)
 
 ## Install
 
