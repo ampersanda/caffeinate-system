@@ -1,38 +1,42 @@
-"""The app icon, a wide awake mug in front of the moon:
+"""The app icon, a smiling 8-bit mug in Game Boy greens:
 assets/icon/caffeinate-system.svg, then every AppIcon size and the site's
 pictures from it with rsvg-convert. Run from the project root."""
 import json
 import subprocess
 
-TILE, SHADOW, MOON, MUG = "#1E2F7A", "#101A47", "#FFC83D", "#FFFFFF"
 NAME = "caffeinate-system"
-
-
-def mug(x, y, fill):
-    return (f'<g transform="translate({x} {y})">'
-            f'<path d="M0 0H40V20A14 14 0 0 1 26 34H14A14 14 0 0 1 0 20Z" fill="{fill}"/>'
-            f'<path d="M38 6H43A7.5 7.5 0 0 1 43 21H37" fill="none" stroke="{fill}" stroke-width="5.5"/></g>')
-
-
-def moon(x, y, r):
-    a, b = r * 0.35, r * 0.94
-    return (f'<path d="M{x + a:.2f} {y - b:.2f}A{r} {r} 0 1 0 {x + b:.2f} {y + a:.2f}'
-            f'A{r * 0.78:.2f} {r * 0.78:.2f} 0 0 1 {x + a:.2f} {y - b:.2f}Z" fill="{MOON}"/>')
+TILE = "#9BBC0F"
+COLORS = {"0": "#0F380F", "1": "#306230", "2": "#C4D94A"}
+# one character is one pixel
+MUG = """
+...1...1......
+....1...1.....
+...1...1......
+..............
+00000000000...
+01111111110000
+02222222220..0
+02202220220..0
+02202220220..0
+02222222220..0
+02022222020000
+02200000220...
+.022222220....
+..0000000.....
+""".strip("\n").split("\n")
 
 
 def svg():
-    # drawn on 100 units, placed on Apple's macOS grid: 824 px tile at 100
-    # px in a 1024 canvas. Hard shadow, no blur: lit by a low sun, top left.
+    # Apple's macOS grid: an 824 px tile at 100 px in a 1024 canvas
+    px = 42
+    left, top = (1024 - len(MUG[0]) * px) // 2, (1024 - len(MUG) * px) // 2
+    pixels = "\n".join(
+        f'    <rect x="{left + x * px}" y="{top + y * px}" width="{px}" height="{px}" fill="{COLORS[c]}"/>'
+        for y, row in enumerate(MUG) for x, c in enumerate(row) if c != ".")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <g transform="translate(100 100) scale(8.24)">
-    <rect width="100" height="100" rx="22.5" fill="{TILE}"/>
-    {moon(51, 37, 25)}
-    {mug(27, 50, SHADOW)}
-    {mug(23, 46, MUG)}
-    <g fill="none" stroke="{TILE}" stroke-linecap="round">
-      <path d="M34 59v4M52 59v4" stroke-width="3.6"/>
-      <path d="M39 67q4 4 8 0" stroke-width="2.8"/>
-    </g>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="{TILE}"/>
+  <g shape-rendering="crispEdges">
+{pixels}
   </g>
 </svg>
 """

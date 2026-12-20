@@ -27,6 +27,11 @@ The icon is a moon when off and a cup when on. Its menu has:
 `-d` keeps the display on, `-i` stops idle sleep and `-s` stops system sleep
 while on AC power. Closing the lid of a laptop on battery still puts the Mac to sleep.
 
+## Tip
+
+The app is free. You can leave a tip of any amount [by card](https://buy.polar.sh/polar_cl_iwd22mjmB2Djo0KqF0dE02xATlZthsiaFfyL14bTBbC)
+or [with GitHub Sponsors](https://github.com/sponsors/ampersanda?frequency=one-time).
+
 ## Build
 
 Needs Xcode 27. No Apple developer account needed.

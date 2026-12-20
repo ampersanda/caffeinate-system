@@ -49,6 +49,14 @@ gh release create v1.2.3 build/direct/caffeinate-system.dmg
 (cd web && fly deploy --ha=false)   # build.sh wrote the new download size into the page
 ```
 
+## Tips
+
+The app links to the site's `#tip` section, which links to Polar ("Tip for
+caffeinate-system", custom amount) and GitHub Sponsors. Polar's acceptable use
+policy prohibits donations, and a violation can block the whole account. The
+owner knows and wants both. If Polar objects, remove "Tip by card" from the
+site, the README and `.github/FUNDING.yml`; the app needs no release.
+
 ## Website
 
 `web/` is caffeinate.ampersanda.dev on Fly.io (app
