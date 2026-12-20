@@ -11,6 +11,7 @@
 		2573A600CCD7492AFA556490 /* MenuBarPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1441F10E5B0EB2C1924C22F /* MenuBarPlugin.swift */; };
 		2AA68581FA6CBC1F8B87423F /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F297E2E621FB3A3E1342768D /* AboutViewController.swift */; };
 		61DBF661C7BB43D92B5F2F05 /* Installer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E15BE9AF3626FEB2013626 /* Installer.swift */; };
+		6BE92FF3E879C29AFFFF3596 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A43D02475B37419838F6F85 /* Updater.swift */; };
 		89F6D727FF1B2D30BB25B8FE /* MenuBar.bundle in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 728FE215117CCB267AF057E2 /* MenuBar.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8FC0B2679C2F75A651E1B1C1 /* MenuBarPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1441F10E5B0EB2C1924C22F /* MenuBarPlugin.swift */; };
 		9CF726ADD1B2C9226C375B94 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 159F7A2F937DEC141086967A /* Assets.xcassets */; };
@@ -44,6 +45,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0A43D02475B37419838F6F85 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
 		159F7A2F937DEC141086967A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A48E0AA1AE90BCDD13B5B84 /* caffeinate-system.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "caffeinate-system.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		66DDD52777ADEB283C09D47F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -97,6 +99,7 @@
 				B3E15BE9AF3626FEB2013626 /* Installer.swift */,
 				805BFB5177606B0ACB65240D /* MenuBar.swift */,
 				8FD3508BC078FD1B49EB4F4B /* Release.swift */,
+				0A43D02475B37419838F6F85 /* Updater.swift */,
 			);
 			path = MenuBar;
 			sourceTree = "<group>";
@@ -217,6 +220,7 @@
 				D8B33018A60F58B8EE875596 /* MenuBar.swift in Sources */,
 				2573A600CCD7492AFA556490 /* MenuBarPlugin.swift in Sources */,
 				AC1A945FB1774A249CCF4A25 /* Release.swift in Sources */,
+				6BE92FF3E879C29AFFFF3596 /* Updater.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -267,7 +271,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -288,7 +292,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -371,7 +375,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -386,7 +390,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

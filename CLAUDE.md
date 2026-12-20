@@ -31,6 +31,10 @@ descriptions to one short line, with no period where the line stands alone.
   opens that one and quits. The window's picture is drawn by
   `tools/dmg_background.swift`.
 
+- `MenuBar/Updater.swift` only installs a download signed with our Developer ID
+  and newer than the running app. A change of bundle id or team needs a manual
+  download for everyone on an older version.
+
 ## Release
 
 The update check compares `CFBundleShortVersionString` with the latest GitHub

@@ -5,7 +5,7 @@ struct Release: Decodable {
     let version: String
 
     /// Built here rather than read from the response, so only our own page can open.
-    var page: URL { URL(string: "https://github.com/ampersanda/caffeinate-system/releases/latest")! }
+    static let page = URL(string: "https://github.com/ampersanda/caffeinate-system/releases/latest")!
 
     private enum CodingKeys: String, CodingKey {
         case version = "tag_name"

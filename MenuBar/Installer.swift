@@ -28,29 +28,31 @@ enum Installer {
         }
     }
 
-    /// Copied beside the old one first, then swapped in, so a copy that fails
-    /// leaves the old one working.
     private static func install(in folder: URL) -> URL? {
-        let fm = FileManager.default
         let app = folder.appendingPathComponent(Bundle.main.bundleURL.lastPathComponent)
-        let new = folder.appendingPathComponent(".\(UUID().uuidString).app")
-        defer { try? fm.removeItem(at: new) }
         do {
-            try fm.createDirectory(at: folder, withIntermediateDirectories: true)
-            // without the download's quarantine: macOS has checked this app
-            // already, and would run the copy from a read-only place again
-            let ditto = try Process.run(URL(fileURLWithPath: "/usr/bin/ditto"), arguments: ["--noqtn", Bundle.main.bundlePath, new.path])
-            ditto.waitUntilExit()
-            guard ditto.terminationStatus == 0 else { return nil }
-            if fm.fileExists(atPath: app.path) {
-                _ = try fm.replaceItemAt(app, withItemAt: new, options: .usingNewMetadataOnly)
-            } else {
-                try fm.moveItem(at: new, to: app)
-            }
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try replace(app, with: Bundle.main.bundleURL)
             return app
         } catch {
             NSLog("install in %@: %@", folder.path, "\(error)")
             return nil
+        }
+    }
+
+    /// Copied beside the old one first, then swapped in, so a copy that fails
+    /// leaves the old one working.
+    nonisolated static func replace(_ app: URL, with source: URL) throws {
+        let fm = FileManager.default
+        let new = app.deletingLastPathComponent().appendingPathComponent(".\(UUID().uuidString).app")
+        defer { try? fm.removeItem(at: new) }
+        // without the download's quarantine: macOS has checked this app
+        // already, and would run the copy from a read-only place again
+        try Updater.run("/usr/bin/ditto", "--noqtn", source.path, new.path)
+        if fm.fileExists(atPath: app.path) {
+            _ = try fm.replaceItemAt(app, withItemAt: new, options: .usingNewMetadataOnly)
+        } else {
+            try fm.moveItem(at: new, to: app)
         }
     }
 

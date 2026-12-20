@@ -7,7 +7,9 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
     private let toggleItem = NSMenuItem(title: "Caffeinate", action: #selector(toggle), keyEquivalent: "")
     /// "Caffeinated for 5 min", under the toggle while on.
     private let durationItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
+    private let updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
     private var startedAt = Date.now
+    private static let startOn = "--caffeinate"
     private var showAbout: () -> Void = {}
     private var caffeinate: Process? {
         didSet { refresh() }
@@ -24,12 +26,14 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         menu.delegate = self
         menu.addItem(toggleItem)
         menu.addItem(durationItem)
-        menu.addItem(withTitle: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+        menu.addItem(updateItem)
         menu.addItem(withTitle: "About", action: #selector(about), keyEquivalent: "")
         menu.addItem(withTitle: "Quit", action: #selector(quit), keyEquivalent: "q")
         for item in menu.items { item.target = self }
         statusItem.menu = menu
         refresh()
+        // reopened by an update that found the switch on
+        if CommandLine.arguments.contains(Self.startOn) { toggle() }
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -86,30 +90,55 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
 
     @objc private func checkForUpdates() {
         Task {
-            let alert: NSAlert
-            var download: URL?
+            let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+            let alert = NSAlert()
             do {
-                let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
                 let latest = try await Release.latest()
-                alert = NSAlert()
-                if latest.isNewer(than: current) {
-                    alert.messageText = "Version \(latest.version) is available"
-                    alert.informativeText = "You have \(current)."
-                    alert.addButton(withTitle: "Download")
-                    alert.addButton(withTitle: "Later")
-                    download = latest.page
-                } else {
+                guard latest.isNewer(than: current) else {
                     alert.messageText = "You are up to date"
-                    alert.informativeText = "\(current) is the latest version."
+                    alert.informativeText = "\(current) is the latest version"
+                    show(alert)
+                    return
                 }
+                alert.messageText = "Version \(latest.version) is available"
+                alert.informativeText = "You have \(current). The app reopens after updating."
+                alert.addButton(withTitle: "Update")
+                alert.addButton(withTitle: "Later")
+                if show(alert) == .alertFirstButtonReturn { await update(from: current) }
             } catch {
-                alert = NSAlert(error: error)
-            }
-            NSApp.activate(ignoringOtherApps: true)
-            if alert.runModal() == .alertFirstButtonReturn, let download {
-                NSWorkspace.shared.open(download)
+                show(NSAlert(error: error))
             }
         }
+    }
+
+    private func update(from current: String) async {
+        updateItem.title = "Updating…"
+        updateItem.action = nil  // greys the item out
+        defer {
+            updateItem.title = "Check for Updates…"
+            updateItem.action = #selector(checkForUpdates)
+        }
+        do {
+            let app = Bundle.main.bundleURL
+            try await Updater.update(app, from: current)
+            let config = NSWorkspace.OpenConfiguration()
+            config.createsNewApplicationInstance = true  // not this one, brought forward
+            config.arguments = caffeinate == nil ? [] : [Self.startOn]
+            _ = try await NSWorkspace.shared.openApplication(at: app, configuration: config)
+            quit()
+        } catch {
+            let alert = NSAlert()
+            alert.messageText = "Couldn't update"
+            alert.informativeText = error.localizedDescription
+            alert.addButton(withTitle: "Open Download Page")
+            alert.addButton(withTitle: "Cancel")
+            if show(alert) == .alertFirstButtonReturn { NSWorkspace.shared.open(Release.page) }
+        }
+    }
+
+    @discardableResult private func show(_ alert: NSAlert) -> NSApplication.ModalResponse {
+        NSApp.activate(ignoringOtherApps: true)
+        return alert.runModal()
     }
 
     @objc private func about() {
