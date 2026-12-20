@@ -22,7 +22,7 @@ final class AboutViewController: UIViewController {
             icon,
             label("caffeinate-system", style: .title2),
             label("Version \(version)", style: .subheadline, color: .secondaryLabel),
-            label("Keeps your Mac awake by running caffeinate\u{00A0}\u{2011}dis while it is on.", style: .body),
+            label("Keeps your Mac awake with caffeinate\u{00A0}\u{2011}dis", style: .body),
             link,
             label(copyright, style: .footnote, color: .secondaryLabel),
         ])

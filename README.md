@@ -2,16 +2,15 @@
 
 <img src="web/site/icon.png" alt="" width="128">
 
-A menu bar switch for macOS that runs `caffeinate -dis` while it is on, so
-your Mac stays awake. Free and open source.
+A small app that keeps your Mac awake from the menu bar with `caffeinate -dis`
 
 Site: [caffeinate.ampersanda.dev](https://caffeinate.ampersanda.dev)
 
 ## Install
 
 [Download caffeinate-system.dmg](https://github.com/ampersanda/caffeinate-system/releases/latest/download/caffeinate-system.dmg),
-open it and drag the app to Applications. It is notarized by Apple and needs
-macOS 14 or newer. Look for the moon in the menu bar.
+open the disk image and drag the app to Applications. The app is notarized by Apple and
+needs macOS 14 or newer. Look for the moon in the menu bar.
 
 ## Use
 
@@ -21,10 +20,10 @@ The icon is a moon when off and a cup when on. Its menu has:
 - **Check for Updates…**: asks GitHub for the latest release. The app goes
   online for nothing else.
 - **About**
-- **Quit**: also turns it off.
+- **Quit**: also turns the switch off.
 
 `-d` keeps the display on, `-i` stops idle sleep and `-s` stops system sleep
-while on AC power. Closing the lid of a laptop on battery still sleeps it.
+while on AC power. Closing the lid of a laptop on battery still puts the Mac to sleep.
 
 ## Build
 

@@ -53,4 +53,7 @@ spctl -a -vv "$app"
 
 # Needs uv, which fetches dmgbuild.
 uvx --from 'dmgbuild[badge_icons]==2.0.0' dmgbuild -s scripts/dmg.py -D app="$app" $name "$out/$name.dmg"
+# The site shows the download's size, in Finder's units (1 KB = 1000 bytes).
+kb=$(( ($(stat -f %z "$out/$name.dmg") + 500) / 1000 ))
+sed -i '' "s|<span id=\"size\">[^<]*</span>|<span id=\"size\">$kb KB</span>|" web/site/index.html
 echo "$out/$name.dmg"

@@ -4,10 +4,10 @@
 @font-face { font-family:"Plus Jakarta Sans"; src:url(/fonts/PlusJakartaSans-ExtraBold.ttf) format("truetype"); font-weight:800; font-display:swap; }
 
 :root { color-scheme:light dark;
-  --bg:#f9f6f3; --ink:#1c1815; --dim:#6b6059; --line:#e8e1da; --soft:#f0eae4; --orange:#f2843b;
+  --bg:#f6f6f9; --ink:#17181c; --dim:#5e616b; --line:#e1e2e8; --soft:#ebebf0; --accent:#ffc83d;
   --side:1.5rem; --out:cubic-bezier(.22,1,.36,1); }
 @media (prefers-color-scheme: dark) { :root {
-  --bg:#181513; --ink:#f5f2ef; --dim:#a69c95; --line:#302b27; --soft:#2b2623; } }
+  --bg:#141518; --ink:#f2f2f5; --dim:#9a9ca6; --line:#2a2c31; --soft:#26282d; } }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
@@ -22,7 +22,7 @@ code { font:400 .9375em ui-monospace, Menlo, monospace; color:var(--ink); white-
           font-weight:800; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; transition:transform .16s var(--out); }
 .button:active { transform:scale(.97); }
 .button:focus-visible { border-radius:1.5rem; }
-.button--main { background:var(--orange); color:#1c1815; }
+.button--main { background:var(--accent); color:#17181c; }
 
 .hero { display:flex; flex-direction:column; align-items:center; padding:6rem var(--side) 0; text-align:center; }
 .hero__icon { width:8rem; height:8rem; margin-bottom:1rem; }
@@ -42,7 +42,7 @@ code { font:400 .9375em ui-monospace, Menlo, monospace; color:var(--ink); white-
 .switch__text { font-weight:800; }
 .switch__icon--on { opacity:0; transform:scale(.8); }
 .switch__text--on { display:none; }
-.switch__input:checked ~ .switch__bar { background:var(--orange); color:#1c1815; }
+.switch__input:checked ~ .switch__bar { background:var(--accent); color:#17181c; }
 .switch__input:checked ~ .switch__bar .switch__icon--on { opacity:1; transform:none; }
 .switch__input:checked ~ .switch__bar .switch__icon--off { opacity:0; transform:scale(.8); }
 .switch__input:checked ~ .switch__text--on { display:inline; }

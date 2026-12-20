@@ -1,45 +1,38 @@
-"""The app icon, a cup of coffee seen from above on a scalloped saucer, with
-a power sign for latte art: assets/icon/caffeinate-system.svg, then every
-AppIcon size and the site's pictures from it with rsvg-convert. Run from the
-project root."""
+"""The app icon, a wide awake mug in front of the moon:
+assets/icon/caffeinate-system.svg, then every AppIcon size and the site's
+pictures from it with rsvg-convert. Run from the project root."""
 import json
-import math
 import subprocess
 
-TILE, SAUCER, SHADOW, CUP, COFFEE, CREAM = "#FFF0E0", "#F2843B", "#7A3414", "#FFFFFF", "#5B2E16", "#FFE3C2"
+TILE, SHADOW, MOON, MUG = "#1E2F7A", "#101A47", "#FFC83D", "#FFFFFF"
 NAME = "caffeinate-system"
 
 
-def cookie(cx, cy, r, n=9, amp=0.08, steps=216):
-    """A circle with n soft scallops, the same as Browserlane's."""
-    pts = []
-    for i in range(steps):
-        t = 2 * math.pi * i / steps
-        rr = r * (1 - amp + amp * math.cos(n * t))
-        pts.append(f"{cx + rr * math.sin(t):.2f} {cy - rr * math.cos(t):.2f}")
-    return "M" + "L".join(pts) + "Z"
+def mug(x, y, fill):
+    return (f'<g transform="translate({x} {y})">'
+            f'<path d="M0 0H40V20A14 14 0 0 1 26 34H14A14 14 0 0 1 0 20Z" fill="{fill}"/>'
+            f'<path d="M38 6H43A7.5 7.5 0 0 1 43 21H37" fill="none" stroke="{fill}" stroke-width="5.5"/></g>')
 
 
-def cup(c, fill):
-    return (f'<circle cx="{c}" cy="{c}" r="21" fill="{fill}"/>'
-            f'<rect x="{c + 14}" y="{c - 7}" width="15" height="14" rx="6" fill="none" stroke="{fill}" stroke-width="4.5"/>')
+def moon(x, y, r):
+    a, b = r * 0.35, r * 0.94
+    return (f'<path d="M{x + a:.2f} {y - b:.2f}A{r} {r} 0 1 0 {x + b:.2f} {y + a:.2f}'
+            f'A{r * 0.78:.2f} {r * 0.78:.2f} 0 0 1 {x + a:.2f} {y - b:.2f}Z" fill="{MOON}"/>')
 
 
 def svg():
     # drawn on 100 units, placed on Apple's macOS grid: 824 px tile at 100
     # px in a 1024 canvas. Hard shadow, no blur: lit by a low sun, top left.
-    c, d = 48, 5  # centre, shadow offset down-right
-    a = math.radians(40)
-    x, y = 8 * math.sin(a), 8 * math.cos(a)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <g transform="translate(100 100) scale(8.24)">
     <rect width="100" height="100" rx="22.5" fill="{TILE}"/>
-    <path d="{cookie(c + d, c + d, 36)}" fill="{SHADOW}"/>
-    <path d="{cookie(c, c, 36)}" fill="{SAUCER}"/>
-    <g opacity="0.55">{cup(c + 2.5, SHADOW)}</g>
-    {cup(c, CUP)}
-    <circle cx="{c}" cy="{c}" r="16.5" fill="{COFFEE}"/>
-    <path d="M{c + x:.2f} {c - y:.2f}A8 8 0 1 1 {c - x:.2f} {c - y:.2f}M{c} {c - 10}V{c - 2}" fill="none" stroke="{CREAM}" stroke-width="3.2" stroke-linecap="round"/>
+    {moon(51, 37, 25)}
+    {mug(27, 50, SHADOW)}
+    {mug(23, 46, MUG)}
+    <g fill="none" stroke="{TILE}" stroke-linecap="round">
+      <path d="M34 59v4M52 59v4" stroke-width="3.6"/>
+      <path d="M39 67q4 4 8 0" stroke-width="2.8"/>
+    </g>
   </g>
 </svg>
 """

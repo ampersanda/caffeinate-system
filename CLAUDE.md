@@ -1,7 +1,9 @@
 # caffeinate-system
 
 Menu bar app that toggles `caffeinate -dis`. UIKit (Mac Catalyst), no SwiftUI,
-no Flutter. No em dashes in copy, comments, docs or commits.
+no Flutter. No em dashes in copy, comments, docs or commits. User-facing copy
+says what the app does: no slogans, and never the word "it". Keep
+descriptions to one short line, with no period where the line stands alone.
 
 ## How it fits together
 
@@ -35,6 +37,7 @@ release's tag, `v1.2.3`. The site and README link to
 xcodegen generate
 scripts/build.sh direct     # Developer ID, notarized through asc
 gh release create v1.2.3 build/direct/caffeinate-system.dmg
+(cd web && fly deploy --ha=false)   # build.sh wrote the new download size into the page
 ```
 
 ## Website

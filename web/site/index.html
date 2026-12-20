@@ -6,29 +6,29 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/PlusJakartaSans-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-<title>caffeinate-system keeps your Mac awake</title>
-<meta name="description" content="A free menu bar switch for your Mac. Turn it on and your Mac stays awake. Turn it off and it sleeps as usual.">
+<title>caffeinate-system, a menu bar switch for Mac</title>
+<meta name="description" content="A small app that keeps your Mac awake from the menu bar">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://caffeinate.ampersanda.dev/">
-<meta property="og:title" content="caffeinate-system keeps your Mac awake">
-<meta property="og:description" content="A free menu bar switch for your Mac. Turn it on and your Mac stays awake. Turn it off and it sleeps as usual.">
+<meta property="og:title" content="caffeinate-system, a menu bar switch for Mac">
+<meta property="og:description" content="A small app that keeps your Mac awake from the menu bar">
 <meta property="og:image" content="https://caffeinate.ampersanda.dev/icon.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f9f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#181513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body class="page">
 <main>
   <section class="hero">
     <img class="hero__icon" src="/icon.png" alt="" width="256" height="256">
-    <h1 class="hero__title">Keep your Mac awake.</h1>
-    <p class="hero__more">A free switch in your menu bar. Turn it on and your Mac stays awake. Turn it off and it sleeps as usual.</p>
+    <h1 class="hero__title">caffeinate-system</h1>
+    <p class="hero__more">A small app that keeps your Mac awake from the menu bar</p>
     <div class="hero__actions">
       <a class="button button--main" href="https://github.com/ampersanda/caffeinate-system/releases/latest/download/caffeinate-system.dmg">Download for Mac</a>
       <a class="button" href="https://github.com/ampersanda/caffeinate-system">Source on GitHub</a>
     </div>
-    <p class="note">Free and open source. Needs macOS 14 or newer.</p>
+    <p class="note">Free on macOS 14 or newer, <span id="size">610 KB</span> download</p>
 
     <!-- the app's one control, to try: a checkbox, so CSS alone does it -->
     <label class="switch">
@@ -37,20 +37,20 @@
         <svg class="switch__icon switch__icon--off" viewBox="0 0 24 24"><path d="M19 15.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 19 15.5Z"/><path d="M15 4h4l-4 5h4"/></svg>
         <svg class="switch__icon switch__icon--on" viewBox="0 0 24 24"><path class="switch__fill" d="M5 5h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5Z"/><path d="M17 7h1.5a2.5 2.5 0 0 1 0 5H17M4 20h14"/></svg>
       </span>
-      <span class="switch__text switch__text--off" aria-hidden="true">Off. Your Mac can sleep.</span>
-      <span class="switch__text switch__text--on" aria-hidden="true">On. Your Mac stays awake.</span>
+      <span class="switch__text switch__text--off" aria-hidden="true">Your Mac can sleep</span>
+      <span class="switch__text switch__text--on" aria-hidden="true">Your Mac stays awake</span>
     </label>
   </section>
 
   <section class="facts">
-    <h2 class="facts__title">It runs one command for you.</h2>
-    <p class="note">While the switch is on, the app runs <code>caffeinate -dis</code>, the tool that already comes with macOS.</p>
+    <h2 class="facts__title">What the switch does</h2>
+    <p class="note">The app runs <code>caffeinate -dis</code>, a command that comes with macOS</p>
     <dl class="facts__list">
-      <div class="facts__item"><dt><code>-d</code></dt><dd>The display stays on.</dd></div>
-      <div class="facts__item"><dt><code>-i</code></dt><dd>Your Mac doesn't sleep when you step away.</dd></div>
-      <div class="facts__item"><dt><code>-s</code></dt><dd>The system stays awake while plugged in.</dd></div>
+      <div class="facts__item"><dt><code>-d</code></dt><dd>Keeps the display on</dd></div>
+      <div class="facts__item"><dt><code>-i</code></dt><dd>Keeps your Mac awake when idle</dd></div>
+      <div class="facts__item"><dt><code>-s</code></dt><dd>Keeps the system awake while plugged in</dd></div>
     </dl>
-    <p class="note">Quit the app and your Mac goes back to normal. It collects nothing and goes online only when you choose Check for Updates to ask GitHub for the latest version.</p>
+    <p class="note">No data is collected and updates are only checked when you ask</p>
   </section>
 </main>
 
