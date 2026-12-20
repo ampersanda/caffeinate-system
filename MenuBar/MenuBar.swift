@@ -1,10 +1,13 @@
 import AppKit
 
 /// Status item and the `caffeinate` process. UIKit offers neither on the Mac.
-final class MenuBar: NSObject, MenuBarPlugin {
+final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
     // lazy: the installer run shows no icon
     private lazy var statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let toggleItem = NSMenuItem(title: "Caffeinate", action: #selector(toggle), keyEquivalent: "")
+    /// "Caffeinated for 5 min", under the toggle while on.
+    private let durationItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
+    private var startedAt = Date.now
     private var showAbout: () -> Void = {}
     private var caffeinate: Process? {
         didSet { refresh() }
@@ -18,13 +21,23 @@ final class MenuBar: NSObject, MenuBarPlugin {
         self.showAbout = showAbout
 
         let menu = NSMenu()
+        menu.delegate = self
         menu.addItem(toggleItem)
+        menu.addItem(durationItem)
         menu.addItem(withTitle: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
         menu.addItem(withTitle: "About", action: #selector(about), keyEquivalent: "")
         menu.addItem(withTitle: "Quit", action: #selector(quit), keyEquivalent: "q")
         for item in menu.items { item.target = self }
         statusItem.menu = menu
         refresh()
+    }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        let elapsed = max(0, Date.now.timeIntervalSince(startedAt))
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .short
+        formatter.allowedUnits = elapsed < 60 ? [.second] : [.day, .hour, .minute]
+        durationItem.title = "Caffeinated for \(formatter.string(from: elapsed) ?? "")"
     }
 
     func closeLaunchWindow() {
@@ -63,6 +76,7 @@ final class MenuBar: NSObject, MenuBarPlugin {
         }
         do {
             try process.run()
+            startedAt = .now
             caffeinate = process
         } catch {
             NSApp.activate(ignoringOtherApps: true)
@@ -111,6 +125,7 @@ final class MenuBar: NSObject, MenuBarPlugin {
     private func refresh() {
         let isOn = caffeinate != nil
         toggleItem.state = isOn ? .on : .off
+        durationItem.isHidden = !isOn
         statusItem.button?.image = NSImage(
             systemSymbolName: isOn ? "cup.and.saucer.fill" : "moon.zzz",
             accessibilityDescription: isOn ? "Caffeinate on" : "Caffeinate off"

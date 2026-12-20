@@ -17,7 +17,7 @@ Apple silicon and Intel Macs on macOS 14 or newer. Look for the moon in the menu
 
 The icon is a moon when off and a cup when on. Its menu has:
 
-- **Caffeinate**: on or off.
+- **Caffeinate**: on or off. While on, the line below shows for how long.
 - **Check for Updates…**: asks GitHub for the latest release. The app goes
   online for nothing else.
 - **About**
