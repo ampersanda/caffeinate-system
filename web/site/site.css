@@ -1,0 +1,60 @@
+/* After Browserlane's site: BEM class names, an 8px grid, the same faces
+   (license: /fonts/OFL.txt). */
+@font-face { font-family:"Plus Jakarta Sans"; src:url(/fonts/PlusJakartaSans-Regular.ttf) format("truetype"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Plus Jakarta Sans"; src:url(/fonts/PlusJakartaSans-ExtraBold.ttf) format("truetype"); font-weight:800; font-display:swap; }
+
+:root { color-scheme:light dark;
+  --bg:#f9f6f3; --ink:#1c1815; --dim:#6b6059; --line:#e8e1da; --soft:#f0eae4; --orange:#f2843b;
+  --side:1.5rem; --out:cubic-bezier(.22,1,.36,1); }
+@media (prefers-color-scheme: dark) { :root {
+  --bg:#181513; --ink:#f5f2ef; --dim:#a69c95; --line:#302b27; --soft:#2b2623; } }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+:focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:.5rem; }
+code { font:400 .9375em ui-monospace, Menlo, monospace; color:var(--ink); white-space:nowrap; }
+
+.page { background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+        font:400 1rem/1.5rem "Plus Jakarta Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.note { color:var(--dim); text-wrap:pretty; }
+
+.button { display:inline-flex; align-items:center; height:3rem; padding:0 1.5rem; border-radius:1.5rem; background:var(--soft); color:var(--ink);
+          font-weight:800; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; transition:transform .16s var(--out); }
+.button:active { transform:scale(.97); }
+.button:focus-visible { border-radius:1.5rem; }
+.button--main { background:var(--orange); color:#1c1815; }
+
+.hero { display:flex; flex-direction:column; align-items:center; padding:6rem var(--side) 0; text-align:center; }
+.hero__icon { width:8rem; height:8rem; margin-bottom:1rem; }
+.hero__title { font-size:2.5rem; font-weight:800; line-height:3rem; letter-spacing:-.03em; text-wrap:balance; }
+.hero__more { max-width:34rem; margin-top:1rem; color:var(--dim); font-size:1.25rem; line-height:1.75rem; text-wrap:balance; }
+.hero__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin:1.5rem 0 1rem; }
+@media (min-width:768px) { .hero__title { font-size:3.5rem; line-height:4rem; } }
+
+.switch { display:inline-flex; align-items:center; gap:1rem; min-width:20rem; height:4rem; margin-top:3rem; padding:0 1.5rem 0 .5rem; border:1px solid var(--line); border-radius:2rem;
+          cursor:pointer; user-select:none; -webkit-user-select:none; }
+.switch:has(:focus-visible) { outline:3px solid var(--ink); outline-offset:3px; }
+.switch__input { position:absolute; opacity:0; pointer-events:none; }
+.switch__bar { display:grid; width:3rem; height:3rem; border-radius:50%; background:var(--soft); transition:background-color .2s var(--out); }
+.switch__icon { grid-area:1 / 1; place-self:center; width:1.5rem; height:1.5rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+                transition:opacity .2s var(--out), transform .2s var(--out); }
+.switch__fill { fill:currentColor; }
+.switch__text { font-weight:800; }
+.switch__icon--on { opacity:0; transform:scale(.8); }
+.switch__text--on { display:none; }
+.switch__input:checked ~ .switch__bar { background:var(--orange); color:#1c1815; }
+.switch__input:checked ~ .switch__bar .switch__icon--on { opacity:1; transform:none; }
+.switch__input:checked ~ .switch__bar .switch__icon--off { opacity:0; transform:scale(.8); }
+.switch__input:checked ~ .switch__text--on { display:inline; }
+.switch__input:checked ~ .switch__text--off { display:none; }
+
+.facts { max-width:calc(40rem + 2 * var(--side)); margin:0 auto; padding:7rem var(--side) 0; }
+.facts__title { margin-bottom:.5rem; font-size:2rem; font-weight:800; line-height:2.5rem; letter-spacing:-.03em; text-wrap:balance; }
+.facts__list { margin:2rem 0; border-bottom:1px solid var(--line); }
+.facts__item { display:grid; grid-template-columns:4rem 1fr; padding:1rem 0; border-top:1px solid var(--line); }
+
+.footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 2rem; max-width:calc(40rem + 2 * var(--side)); margin:5rem auto 0;
+          padding:0 var(--side) calc(2rem + env(safe-area-inset-bottom)); color:var(--dim); line-height:3rem; }
+.footer__link { color:inherit; text-underline-offset:4px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }

@@ -1,0 +1,45 @@
+# caffeinate-system
+
+Menu bar app that toggles `caffeinate -dis`. UIKit (Mac Catalyst), no SwiftUI,
+no Flutter. No em dashes in copy, comments, docs or commits.
+
+## How it fits together
+
+- `App/`: the UIKit app. The About window, and loading the bundle below.
+- `MenuBar/`: an AppKit bundle in the app's PlugIns. UIKit has no status item
+  and Catalyst has no `Process`, so the menu, the `caffeinate` process and the
+  update check live here.
+- `Shared/MenuBarPlugin.swift`: the protocol between them, compiled into both.
+- `project.yml` (XcodeGen) is the source of truth. `caffeinate-system.xcodeproj`
+  is generated from it and committed.
+
+## Gotchas
+
+- `caffeinate` runs with `-w <our pid>`, so a crash or force quit never leaves
+  the Mac awake.
+- Catalyst always opens a window at launch, and
+  `requestSceneSessionDestruction` on it does nothing. `closeLaunchWindow`
+  hides it before it is drawn, then closes it.
+- The hardened runtime's library validation refuses an ad hoc signed
+  `MenuBar.bundle`, and the app then stops at launch. It is off in
+  `project.yml` and on for `scripts/build.sh direct`.
+
+## Release
+
+The update check compares `CFBundleShortVersionString` with the latest GitHub
+release's tag, `v1.2.3`. The site and README link to
+`releases/latest/download/caffeinate-system.dmg`, so keep that file name.
+
+```bash
+# bump MARKETING_VERSION in project.yml, then
+xcodegen generate
+scripts/build.sh direct     # Developer ID, notarized through asc
+gh release create v1.2.3 build/direct/caffeinate-system.dmg
+```
+
+## Website
+
+`web/` is caffeinate-system.ampersanda.dev on Fly.io (app
+`caffeinate-system-web`), a static nginx image serving `web/site/`. Deploy with
+`cd web && fly deploy --ha=false`. DNS is DNS-only A and AAAA records in
+Cloudflare pointing at Fly.
