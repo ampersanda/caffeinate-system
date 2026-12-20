@@ -11,6 +11,7 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
     private let loginItem = NSMenuItem(title: "Start at Login", action: #selector(toggleLogin), keyEquivalent: "")
     private let updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
     private var startedAt = Date.now
+    private var isUpdated = false
     private static let lastVersion = "lastVersion"
     private static let startOff = "--off"
     private var showAbout: () -> Void = {}
@@ -55,12 +56,14 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
             do { try SMAppService.mainApp.register() } catch { NSLog("start at login: %@", "\(error)") }
             return
         }
-        guard version.compare(last, options: .numeric) == .orderedDescending else { return }
+        isUpdated = version.compare(last, options: .numeric) == .orderedDescending
+    }
+
+    private func showUpdated() {
         let alert = NSAlert()
         alert.messageText = "caffeinate-system is updated"
         alert.informativeText = "You now have version \(version)"
-        // after launch has finished, which the old copy waits for before quitting
-        Task { show(alert) }
+        show(alert)
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -85,7 +88,11 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         NotificationCenter.default.removeObserver(self, name: NSWindow.didUpdateNotification, object: nil)
         window.alphaValue = 0
         // Catalyst is still putting it on screen here. Close it right after.
-        Task { window.close() }
+        Task {
+            window.close()
+            // not earlier: an alert open while this window appears is closed with it
+            if isUpdated { showUpdated() }
+        }
     }
 
     @objc private func toggle() {
