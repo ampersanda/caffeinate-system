@@ -2,7 +2,8 @@ import AppKit
 
 /// Status item and the `caffeinate` process. UIKit offers neither on the Mac.
 final class MenuBar: NSObject, MenuBarPlugin {
-    private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    // lazy: the installer run shows no icon
+    private lazy var statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let toggleItem = NSMenuItem(title: "Caffeinate", action: #selector(toggle), keyEquivalent: "")
     private var showAbout: () -> Void = {}
     private var caffeinate: Process? {
@@ -10,6 +11,10 @@ final class MenuBar: NSObject, MenuBarPlugin {
     }
 
     func start(showAbout: @escaping () -> Void) {
+        if Installer.needed {
+            Task { await Installer.run() }
+            return
+        }
         self.showAbout = showAbout
 
         let menu = NSMenu()

@@ -26,6 +26,11 @@ descriptions to one short line, with no period where the line stands alone.
   `MenuBar.bundle`, and the app then stops at launch. It is off in
   `project.yml` and on for `scripts/build.sh direct`.
 
+- Opened from the disk image (any read-only volume), the app installs itself:
+  `MenuBar/Installer.swift` copies the app to Applications over the old copy,
+  opens that one and quits. The window's picture is drawn by
+  `tools/dmg_background.swift`.
+
 ## Release
 
 The update check compares `CFBundleShortVersionString` with the latest GitHub

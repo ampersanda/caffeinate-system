@@ -10,6 +10,7 @@
 		094370AAA63EE763D7968F13 /* AboutSceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BABABBC3BC77CADA2CDCB1C /* AboutSceneDelegate.swift */; };
 		2573A600CCD7492AFA556490 /* MenuBarPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1441F10E5B0EB2C1924C22F /* MenuBarPlugin.swift */; };
 		2AA68581FA6CBC1F8B87423F /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F297E2E621FB3A3E1342768D /* AboutViewController.swift */; };
+		61DBF661C7BB43D92B5F2F05 /* Installer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E15BE9AF3626FEB2013626 /* Installer.swift */; };
 		89F6D727FF1B2D30BB25B8FE /* MenuBar.bundle in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 728FE215117CCB267AF057E2 /* MenuBar.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8FC0B2679C2F75A651E1B1C1 /* MenuBarPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1441F10E5B0EB2C1924C22F /* MenuBarPlugin.swift */; };
 		9CF726ADD1B2C9226C375B94 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 159F7A2F937DEC141086967A /* Assets.xcassets */; };
@@ -51,6 +52,7 @@
 		7BABABBC3BC77CADA2CDCB1C /* AboutSceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSceneDelegate.swift; sourceTree = "<group>"; };
 		805BFB5177606B0ACB65240D /* MenuBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar.swift; sourceTree = "<group>"; };
 		8FD3508BC078FD1B49EB4F4B /* Release.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Release.swift; sourceTree = "<group>"; };
+		B3E15BE9AF3626FEB2013626 /* Installer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Installer.swift; sourceTree = "<group>"; };
 		E316EB71F00EE01C311E6F1F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F1441F10E5B0EB2C1924C22F /* MenuBarPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPlugin.swift; sourceTree = "<group>"; };
 		F297E2E621FB3A3E1342768D /* AboutViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
@@ -92,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				E316EB71F00EE01C311E6F1F /* Info.plist */,
+				B3E15BE9AF3626FEB2013626 /* Installer.swift */,
 				805BFB5177606B0ACB65240D /* MenuBar.swift */,
 				8FD3508BC078FD1B49EB4F4B /* Release.swift */,
 			);
@@ -210,6 +213,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				61DBF661C7BB43D92B5F2F05 /* Installer.swift in Sources */,
 				D8B33018A60F58B8EE875596 /* MenuBar.swift in Sources */,
 				2573A600CCD7492AFA556490 /* MenuBarPlugin.swift in Sources */,
 				AC1A945FB1774A249CCF4A25 /* Release.swift in Sources */,
@@ -263,7 +267,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -284,7 +288,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -367,7 +371,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -382,7 +386,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
