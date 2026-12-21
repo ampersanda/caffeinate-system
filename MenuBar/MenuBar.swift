@@ -33,6 +33,7 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
         menu.addItem(loginItem)
         menu.addItem(updateItem)
         menu.addItem(withTitle: "Leave a Tip", action: #selector(tip), keyEquivalent: "")
+        menu.addItem(withTitle: "Report a Bug…", action: #selector(reportBug), keyEquivalent: "")
         menu.addItem(withTitle: "About", action: #selector(about), keyEquivalent: "")
         menu.addItem(withTitle: "Quit", action: #selector(quit), keyEquivalent: "q")
         for item in menu.items { item.target = self }
@@ -193,6 +194,25 @@ final class MenuBar: NSObject, MenuBarPlugin, NSMenuDelegate {
 
     @objc private func tip() {
         NSWorkspace.shared.open(URL(string: "https://caffeinate.ampersanda.dev/#tip")!)
+    }
+
+    @objc private func reportBug() {
+        let url = BugReport.url(
+            version: version,
+            build: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0",
+            isOn: caffeinate != nil,
+            startsAtLogin: SMAppService.mainApp.status == .enabled
+        )
+        if NSWorkspace.shared.urlForApplication(toOpen: url) != nil {
+            NSWorkspace.shared.open(url)
+            return
+        }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(BugReport.address, forType: .string)
+        let alert = NSAlert()
+        alert.messageText = "No mail app found"
+        alert.informativeText = "The address \(BugReport.address) is copied"
+        show(alert)
     }
 
     @objc private func about() {

@@ -24,6 +24,8 @@ The icon is a moon when off and a cup when on. Its menu has:
   and installs the update if you choose Update. The app goes online for
   nothing else.
 - **Leave a Tip**: opens the tip section of the site
+- **Report a Bug…**: opens an email with your app version, macOS version and Mac
+  model filled in
 - **About**
 - **Quit**: also turns the switch off.
 
