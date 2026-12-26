@@ -67,3 +67,17 @@ site, the README and `.github/FUNDING.yml`; the app needs no release.
 `caffeinate-system-web`), a static nginx image serving `web/site/`. Deploy with
 `cd web && fly deploy --ha=false`. DNS is DNS-only A and AAAA records in
 Cloudflare pointing at Fly.
+
+### CSS naming: BEM
+
+`web/site/site.css` styles by class only: `block`, `block__element`,
+`block--modifier`, lowercase with hyphens. Flat selectors, no ids, no element
+selectors past the reset (`*`, `html`, `:focus-visible`), no element of an
+element. Ids stay for anchors, aria and the script (`#tip`, `#download`,
+`#formats`, `#size`, which `scripts/build.sh` rewrites).
+
+Blocks: `page`, `note`, `code`, `icon`, `button` (`--main`), `hero`, `switch`,
+`facts`, `dialog`, `footer`.
+
+The switch has no script. The checked state is
+`.switch:has(.switch__input:checked) .switch__element`.
