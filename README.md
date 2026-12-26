@@ -10,7 +10,8 @@ Site: [caffeinate.ampersanda.dev](https://caffeinate.ampersanda.dev)
 
 [Download caffeinate-system.dmg](https://github.com/ampersanda/caffeinate-system/releases/latest/download/caffeinate-system.dmg),
 open the disk image and double-click the icon. The app copies itself to
-Applications and opens. Notarized by Apple, for
+Applications and opens. Or download the installer,
+[caffeinate-system.pkg](https://github.com/ampersanda/caffeinate-system/releases/latest/download/caffeinate-system.pkg). Notarized by Apple, for
 Apple silicon and Intel Macs on macOS 14 or newer. Look for the cup in the menu bar.
 
 ## Use
