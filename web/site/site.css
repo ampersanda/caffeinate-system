@@ -55,6 +55,15 @@ code { font:400 .9375em ui-monospace, Menlo, monospace; color:var(--ink); white-
 .facts__item { display:grid; grid-template-columns:5.5rem 1fr; padding:1rem 0; border-top:1px solid var(--line); }
 .facts__item dt { display:flex; align-items:center; gap:.75rem; }
 
+.dialog { width:calc(100% - 2 * var(--side)); max-width:24rem; margin:auto; padding:1.5rem; border:1px solid var(--line); border-radius:1.5rem;
+          background:var(--bg); color:var(--ink); }
+.dialog::backdrop { background:rgb(0 0 0 / .5); }
+.dialog__title { font-size:1.5rem; font-weight:800; line-height:2rem; letter-spacing:-.03em; }
+.dialog__list { display:grid; gap:.5rem; margin:1rem 0; list-style:none; }
+.dialog__choice { display:grid; padding:.75rem 1rem; border-radius:1rem; background:var(--soft); color:var(--ink); text-decoration:none; }
+.dialog__choice:focus-visible { border-radius:1rem; }
+.dialog__close { border:0; font:inherit; font-weight:800; cursor:pointer; }
+
 .footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 2rem; max-width:calc(40rem + 2 * var(--side)); margin:5rem auto 0;
           padding:0 var(--side) calc(2rem + env(safe-area-inset-bottom)); color:var(--dim); line-height:3rem; }
 .footer__link { color:inherit; text-underline-offset:4px; }

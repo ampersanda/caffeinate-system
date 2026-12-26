@@ -41,13 +41,15 @@ descriptions to one short line, with no period where the line stands alone.
 
 The update check compares `CFBundleShortVersionString` with the latest GitHub
 release's tag, `v1.2.3`. The site and README link to
-`releases/latest/download/caffeinate-system.dmg`, so keep that file name.
+`releases/latest/download/caffeinate-system.dmg` and `.pkg`, so keep those file
+names. The updater only reads the disk image. The installer package is signed
+with "Developer ID Installer", a certificate in the login keychain.
 
 ```bash
 # bump MARKETING_VERSION in project.yml, then
 xcodegen generate
 scripts/build.sh direct     # Developer ID, notarized through asc
-gh release create v1.2.3 build/direct/caffeinate-system.dmg
+gh release create v1.2.3 build/direct/caffeinate-system.dmg build/direct/caffeinate-system.pkg
 (cd web && fly deploy --ha=false)   # build.sh wrote the new download size into the page
 ```
 
