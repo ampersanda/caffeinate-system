@@ -68,7 +68,8 @@ pkgbuild --root "$out/root" --component-plist "$out/component.plist" --install-l
   "$out/component.pkg"
 productbuild --package "$out/component.pkg" --sign "Developer ID Installer: Mochamad Lucky Pradana ($team)" "$out/$name.pkg"
 asc notarization submit --file "$out/$name.pkg" --wait --timeout 1h --output table
-asc notarization staple --file "$out/$name.pkg" --confirm --output table
+# asc staples a package too, then fails on its own check of the changed file.
+xcrun stapler staple "$out/$name.pkg"
 spctl --assess --type install -vv "$out/$name.pkg"
 echo "$out/$name.dmg"
 echo "$out/$name.pkg"
